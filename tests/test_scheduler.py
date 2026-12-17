@@ -350,3 +350,294 @@ def test_optimizer_matches_exhaustive_search():
         assert objective(
             scenario.residents, seats, choices, actual
         ) == max(scores)
+
+def test_repair_without_changes_preserves_schedule():
+    from dhoop.rescheduling import repair_schedule
+
+    scenario = load_scenario("care_home")
+    simulation = simulate(scenario)
+
+    previous = optimize_schedule(scenario, simulation)
+    result = repair_schedule(
+        scenario, previous, simulation=simulation
+    )
+
+    assert result.schedule == previous
+    assert not result.changes
+    assert result.preserved_future_assignments == len(previous.assignments)
+
+def test_repair_after_seat_closure():
+    from dhoop.rescheduling import repair_schedule
+
+    scenario = load_scenario("care_home")
+    simulation = simulate(scenario)
+    previous = optimize_schedule(scenario, simulation)
+
+    closed = previous.assignments[0].seat_id
+
+    for seat in scenario.courtyard.seats:
+        if seat.id == closed:
+            seat.available = False
+
+    result = repair_schedule(
+        scenario, previous, simulation=simulation
+    )
+
+    check_constraints(scenario, simulation, result.schedule)
+
+    assert all(
+        item.seat_id != closed
+        for item in result.schedule.assignments
+    )
+
+    fresh = optimize_schedule(scenario, simulation)
+
+    assert len(result.schedule.assignments) == len(fresh.assignments)
+
+    assert result.changes
+
+def test_repair_preserves_existing_assignment_before_preferences():
+    from dhoop.rescheduling import repair_schedule
+
+    scenario, simulation = tiny_scenario()
+    previous = optimize_schedule(scenario, simulation)
+
+    scenario.residents[0].preferred_time = time(9)
+
+    result = repair_schedule(
+        scenario, previous, simulation=simulation
+    )
+
+    assert not result.changes
+    assert result.preserved_future_assignments == 2
+
+def test_repair_after_late_arrival():
+    from dhoop.rescheduling import repair_schedule
+
+    scenario, _ = tiny_scenario()
+
+    scenario.residents = scenario.residents[:1]
+    scenario.end_time = time(9, 40)
+
+    resident = scenario.residents[0]
+    resident.available_until = time(9, 40)
+    resident.preferred_time = time(9)
+
+    seat = scenario.courtyard.seats[0]
+
+    simulation = Simulation((), (
+        SeatSession(seat.id, 540, 560, 20),
+        SeatSession(seat.id, 560, 580, 20)
+    ))
+
+    previous = optimize_schedule(scenario, simulation)
+
+    assert previous.assignments[0].start == 540
+
+    resident.available_from = time(9, 20)
+    resident.preferred_time = time(9, 20)
+
+    result = repair_schedule(
+        scenario, previous, simulation=simulation
+    )
+
+    assert len(result.schedule.assignments) == 1
+    assert result.schedule.assignments[0].start == 560
+    assert result.changes[0].kind == "moved"
+
+    check_constraints(scenario, simulation, result.schedule)
+
+def test_repair_preserves_completed_sessions():
+    from dhoop.rescheduling import repair_schedule
+
+    scenario = load_scenario("care_home")
+    simulation = simulate(scenario)
+    previous = optimize_schedule(scenario, simulation)
+
+    cutoff = 600
+
+    historical = {
+        item.resident_id: item
+        for item in previous.assignments
+        if item.start < cutoff
+    }
+
+    assert historical
+
+    closed = next(iter(historical.values())).seat_id
+
+    for seat in scenario.courtyard.seats:
+        if seat.id == closed:
+            seat.available = False
+
+    result = repair_schedule(
+        scenario,
+        previous,
+        effective_minute=cutoff,
+        simulation=simulation
+    )
+
+    after = {
+        item.resident_id: item
+        for item in result.schedule.assignments
+    }
+
+    assert result.frozen_assignments == len(historical)
+
+    for resident_id, assignment in historical.items():
+        assert after[resident_id] == assignment
+
+    future = [
+        item for item in result.schedule.assignments
+        if item.resident_id not in historical
+    ]
+
+    assert all(item.start >= cutoff for item in future)
+    assert all(item.seat_id != closed for item in future)
+
+    ids = [item.resident_id for item in result.schedule.assignments]
+    assert len(ids) == len(set(ids))
+
+def test_repair_at_end_preserves_entire_history():
+    from dhoop.rescheduling import repair_schedule
+
+    scenario = load_scenario("care_home")
+    previous = optimize_schedule(scenario)
+
+    result = repair_schedule(
+        scenario, previous, effective_minute=720
+    )
+
+    assert result.schedule == previous
+    assert not result.changes
+    assert result.frozen_assignments == len(previous.assignments)
+
+def test_repair_rejects_invalid_cutoff():
+    from dhoop.rescheduling import repair_schedule
+
+    scenario, simulation = tiny_scenario()
+    previous = optimize_schedule(scenario, simulation)
+
+    with pytest.raises(ValueError, match="session boundary"):
+        repair_schedule(
+            scenario,
+            previous,
+            effective_minute=545,
+            simulation=simulation
+        )
+
+def test_repair_rejects_incomplete_previous_schedule():
+    from dhoop.rescheduling import repair_schedule
+    from dhoop.scheduler import Schedule
+
+    scenario, simulation = tiny_scenario()
+
+    with pytest.raises(ValueError, match="cover all residents"):
+        repair_schedule(
+            scenario, Schedule((), ()), simulation=simulation
+        )
+
+def test_repair_matches_exhaustive_search():
+    from dhoop.rescheduling import repair_schedule
+
+    rng = Random(81)
+
+    for _ in range(30):
+        scenario = load_scenario("small")
+        scenario.courtyard.seats = scenario.courtyard.seats[:2]
+        scenario.residents = scenario.residents[:3]
+        scenario.end_time = time(9, 40)
+
+        seats = {
+            seat.id: seat for seat in scenario.courtyard.seats
+        }
+
+        for seat in seats.values():
+            seat.accessible = rng.choice([True, False])
+            seat.walking_distance = rng.choice([5, 10, 20])
+
+        for resident in scenario.residents:
+            resident.available_from = time(9)
+            resident.available_until = time(9, 40)
+            resident.preferred_time = rng.choice([
+                None, time(9), time(9, 20)
+            ])
+            resident.wheelchair = rng.choice([True, False])
+            resident.max_walking_distance = rng.choice([None, 10, 20])
+
+        sessions = tuple(
+            SeatSession(seat.id, start, start + 20, 20)
+            for seat in seats.values()
+            for start in (540, 560)
+        )
+
+        simulation = Simulation((), sessions)
+        previous = optimize_schedule(scenario, simulation)
+
+        previous_slots = {
+            item.resident_id: (item.seat_id, item.start)
+            for item in previous.assignments
+        }
+
+        rng.choice(list(seats.values())).available = False
+
+        choices = {
+            resident.id: independent_choices(
+                resident, seats, sessions
+            )
+            for resident in scenario.residents
+        }
+
+        def repair_objective(selection):
+            base = objective(
+                scenario.residents, seats, choices, selection
+            )
+
+            retained = sum(
+                session is not None
+                and previous_slots.get(resident.id)
+                == (session.seat_id, session.start)
+                for resident, session in zip(
+                    scenario.residents, selection
+                )
+            )
+
+            return base[:2] + (retained,) + base[2:]
+
+        scores = []
+
+        for selection in product(*[
+            [None] + choices[resident.id]
+            for resident in scenario.residents
+        ]):
+            occupied = [
+                (session.seat_id, session.start)
+                for session in selection
+                if session is not None
+            ]
+
+            if len(occupied) == len(set(occupied)):
+                scores.append(repair_objective(selection))
+
+        result = repair_schedule(
+            scenario, previous, simulation=simulation
+        )
+
+        check_constraints(scenario, simulation, result.schedule)
+
+        assigned = {
+            item.resident_id: (item.seat_id, item.start)
+            for item in result.schedule.assignments
+        }
+
+        lookup = {
+            (session.seat_id, session.start): session
+            for session in sessions
+        }
+
+        actual = [
+            lookup.get(assigned.get(resident.id))
+            for resident in scenario.residents
+        ]
+
+        assert repair_objective(actual) == max(scores)

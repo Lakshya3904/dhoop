@@ -56,3 +56,38 @@ currently modelled.
 
 Sunlight eligibility is based on minute-resolution geometric
 sampling, not a guarantee of actual sunshine.
+
+## Adaptive rescheduling
+
+Changes such as seat closures or revised resident availability
+can trigger a repair of an existing schedule.
+
+The repair algorithm preserves the original hard constraints.
+
+Its objectives are:
+
+1. Maximise residents accommodated.
+2. Maximise wheelchair users accommodated.
+3. Maximise unchanged future assignments.
+4. Prioritise residents with fewer feasible choices.
+5. Minimise preferred-time deviation.
+6. Minimise walking distance.
+
+An unchanged assignment means the same resident, seat and
+session start time.
+
+An effective session boundary separates immutable historical
+assignments from future assignments that can be repaired.
+
+Residents whose sessions have already been completed cannot
+receive another assignment.
+
+The previous schedule must belong to the same scenario and
+planning period. Historical records are not reinterpreted
+using revised future availability.
+
+Emergency relocation during an ongoing session is outside
+the current scope.
+
+The repair objective is verified against exhaustive
+enumeration on generated scheduling problems.

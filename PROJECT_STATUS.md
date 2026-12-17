@@ -60,7 +60,7 @@ and accessibly.
 - [x] Implement solar engine.
 - [x] Implement shadow geometry engine.
 - [x] Implement scheduling engine.
-- [ ] Implement adaptive rescheduling.
+- [x] Implement adaptive rescheduling.
 - [ ] Complete algorithm testing and benchmarks.
 - [ ] Implement backend API.
 - [ ] Build interactive frontend.
@@ -109,3 +109,12 @@ Never fabricate benchmark results.
 - Large facility wheelchair allocation improved from 15/20 to 20/20.
 - Large facility optimisation runtime measured at 0.1477 seconds.
 - Restricted scenario correctly rejects five unreachable wheelchair users.
+
+## Adaptive rescheduling verification
+
+- 67 automated tests passed.
+- 30 additional exhaustive optimisation comparisons passed.
+- All five occupied-seat closure scenarios tested.
+- All 24 residents remained accommodated in each closure scenario.
+- Adaptive repair preserved more assignments than fresh optimisation
+  in every tested closure scenario.

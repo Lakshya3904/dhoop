@@ -156,7 +156,9 @@ def encode_cost(parts, bounds, resident_count):
 
 def optimize_schedule(
     scenario: Scenario,
-    simulation: Simulation | None = None
+    simulation: Simulation | None = None,
+    *,
+    previous_slots: dict[str, tuple[str, int]] | None = None
 ) -> Schedule:
     if simulation is None:
         simulation = simulate(scenario)
@@ -178,6 +180,12 @@ def optimize_schedule(
                 session,
                 len(choices)
             )
+
+            if previous_slots is not None:
+                changed = int(
+                    previous_slots.get(resident.id) != slot_key(session)
+                )
+                parts = parts[:1] + (changed,) + parts[1:]
 
             edges.append((resident.id, session, parts))
 
