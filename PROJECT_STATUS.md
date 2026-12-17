@@ -1,0 +1,100 @@
+# Dhoop Project Status
+
+## Objective
+
+Build an original winter-focused AWS application that helps
+elderly care facilities allocate limited sunlit seating fairly
+and accessibly.
+
+## Hackathon requirements
+
+- Winter or festive season relevance.
+- Meaningful use of AWS services or AWS open-source tools.
+- Working and usable product.
+- Three-minute recorded demonstration.
+- AWS Builder Center student verification.
+
+## Judging criteria
+
+1. Idea and impact.
+2. Built on AWS.
+3. Design and usability.
+4. Execution.
+5. Demo video.
+
+## Core features
+
+- Editable courtyard layout.
+- Solar position calculation.
+- Dynamic shadow simulation.
+- Accessible seating allocation.
+- Preference-aware scheduling.
+- Adaptive rescheduling.
+- Measurable comparison against first-come-first-served allocation.
+
+## Technical decisions
+
+- Python 3.12 backend.
+- Astral for solar position calculations.
+- NetworkX for minimum-cost maximum-flow optimisation.
+- Pydantic for data validation.
+- React, TypeScript and SVG frontend.
+- AWS Lambda, API Gateway, DynamoDB and Amplify.
+- AWS SAM for infrastructure deployment.
+- Fixed, non-overlapping scheduling sessions.
+- One session per resident in the initial implementation.
+- Synthetic demonstration datasets, clearly labelled.
+- No paid third-party API or external dataset dependency.
+- Geometric sunlight availability, not a medical recommendation
+  or a guarantee of actual sunshine.
+
+## Development checklist
+
+- [x] Understand hackathon requirements.
+- [x] Select project idea.
+- [x] Assess technical and dataset feasibility.
+- [x] Verify development environment.
+- [x] Install AWS CLI and SAM CLI.
+- [x] Verify repository and dependencies.
+- [x] Define data models and demonstration datasets.
+- [x] Implement solar engine.
+- [x] Implement shadow geometry engine.
+- [ ] Implement scheduling engine.
+- [ ] Implement adaptive rescheduling.
+- [ ] Complete algorithm testing and benchmarks.
+- [ ] Implement backend API.
+- [ ] Build interactive frontend.
+- [ ] Configure AWS authentication.
+- [ ] Deploy and verify AWS infrastructure.
+- [ ] Complete UI polish and end-to-end testing.
+- [ ] Prepare documentation and architecture diagram.
+- [ ] Complete student verification.
+- [ ] Record three-minute demonstration.
+- [ ] Complete final requirements audit.
+- [ ] Submit project.
+
+## Known blockers
+
+AWS authentication is not configured.
+Exact submission deadline is not independently confirmed.
+
+## Development rules
+
+Verify actual outputs before marking any task complete.
+Keep the core implementation focused and reliable.
+Do not introduce unnecessary dependencies or features.
+Never commit credentials.
+Never fabricate benchmark results.
+
+## Verified engineering milestones
+
+- 47 automated tests passed.
+- 1500 independent ray-intersection comparisons passed.
+- 500 bounded-shadow comparison cases passed.
+- Minute-resolution sunlight simulation implemented and tested.
+- Four synthetic scenarios generated and validated.
+- Care home simulation completed in 0.0212 seconds.
+- Large facility simulation completed in 0.0419 seconds.
+- Standard synthetic route distances corrected.
+- Original restricted layout retained as a stress scenario.
+- Git author identity configured.

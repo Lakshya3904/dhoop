@@ -1,0 +1,339 @@
+{
+  "id": "constrained",
+  "name": "Restricted access stress scenario",
+  "synthetic": true,
+  "location": {
+    "name": "New Delhi, India",
+    "latitude": 28.6139,
+    "longitude": 77.209,
+    "timezone": "Asia/Kolkata"
+  },
+  "date": "2026-12-20",
+  "start_time": "09:00",
+  "end_time": "12:00",
+  "session_minutes": 20,
+  "courtyard": {
+    "width": 24,
+    "depth": 18,
+    "obstacles": [
+      {
+        "id": "B01",
+        "name": "Main residence",
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "depth": 4,
+        "height": 6
+      },
+      {
+        "id": "B02",
+        "name": "West wing",
+        "x": 0,
+        "y": 4,
+        "width": 3,
+        "depth": 14,
+        "height": 4
+      }
+    ],
+    "seats": [
+      {
+        "id": "S01",
+        "x": 5,
+        "y": 6,
+        "accessible": true,
+        "walking_distance": 7,
+        "available": true
+      },
+      {
+        "id": "S02",
+        "x": 9,
+        "y": 10,
+        "accessible": false,
+        "walking_distance": 15,
+        "available": true
+      },
+      {
+        "id": "S03",
+        "x": 13,
+        "y": 14,
+        "accessible": false,
+        "walking_distance": 23,
+        "available": true
+      },
+      {
+        "id": "S04",
+        "x": 17,
+        "y": 17,
+        "accessible": true,
+        "walking_distance": 30,
+        "available": true
+      },
+      {
+        "id": "S05",
+        "x": 21,
+        "y": 6,
+        "accessible": false,
+        "walking_distance": 23,
+        "available": true
+      },
+      {
+        "id": "S06",
+        "x": 5,
+        "y": 10,
+        "accessible": false,
+        "walking_distance": 11,
+        "available": true
+      },
+      {
+        "id": "S07",
+        "x": 9,
+        "y": 14,
+        "accessible": true,
+        "walking_distance": 19,
+        "available": true
+      },
+      {
+        "id": "S08",
+        "x": 13,
+        "y": 17,
+        "accessible": false,
+        "walking_distance": 26,
+        "available": true
+      },
+      {
+        "id": "S09",
+        "x": 17,
+        "y": 6,
+        "accessible": false,
+        "walking_distance": 19,
+        "available": true
+      },
+      {
+        "id": "S10",
+        "x": 21,
+        "y": 10,
+        "accessible": true,
+        "walking_distance": 27,
+        "available": true
+      }
+    ]
+  },
+  "residents": [
+    {
+      "id": "R001",
+      "name": "Meera",
+      "wheelchair": true,
+      "max_walking_distance": 18,
+      "available_from": "09:00",
+      "available_until": "10:00",
+      "preferred_time": "09:20"
+    },
+    {
+      "id": "R002",
+      "name": "Ramesh",
+      "wheelchair": false,
+      "max_walking_distance": null,
+      "available_from": "09:40",
+      "available_until": "11:00",
+      "preferred_time": "10:20"
+    },
+    {
+      "id": "R003",
+      "name": "Anita",
+      "wheelchair": false,
+      "max_walking_distance": null,
+      "available_from": "10:00",
+      "available_until": "12:00",
+      "preferred_time": "11:00"
+    },
+    {
+      "id": "R004",
+      "name": "Suresh",
+      "wheelchair": false,
+      "max_walking_distance": 25,
+      "available_from": "09:00",
+      "available_until": "12:00",
+      "preferred_time": null
+    },
+    {
+      "id": "R005",
+      "name": "Kamala",
+      "wheelchair": false,
+      "max_walking_distance": null,
+      "available_from": "09:00",
+      "available_until": "10:00",
+      "preferred_time": "09:20"
+    },
+    {
+      "id": "R006",
+      "name": "Mohan",
+      "wheelchair": true,
+      "max_walking_distance": 18,
+      "available_from": "09:40",
+      "available_until": "11:00",
+      "preferred_time": "10:20"
+    },
+    {
+      "id": "R007",
+      "name": "Leela",
+      "wheelchair": false,
+      "max_walking_distance": 25,
+      "available_from": "10:00",
+      "available_until": "12:00",
+      "preferred_time": "11:00"
+    },
+    {
+      "id": "R008",
+      "name": "Prakash",
+      "wheelchair": false,
+      "max_walking_distance": null,
+      "available_from": "09:00",
+      "available_until": "12:00",
+      "preferred_time": null
+    },
+    {
+      "id": "R009",
+      "name": "Savita",
+      "wheelchair": false,
+      "max_walking_distance": null,
+      "available_from": "09:00",
+      "available_until": "10:00",
+      "preferred_time": "09:20"
+    },
+    {
+      "id": "R010",
+      "name": "Arun",
+      "wheelchair": false,
+      "max_walking_distance": 25,
+      "available_from": "09:40",
+      "available_until": "11:00",
+      "preferred_time": "10:20"
+    },
+    {
+      "id": "R011",
+      "name": "Usha",
+      "wheelchair": true,
+      "max_walking_distance": 18,
+      "available_from": "10:00",
+      "available_until": "12:00",
+      "preferred_time": "11:00"
+    },
+    {
+      "id": "R012",
+      "name": "Vijay",
+      "wheelchair": false,
+      "max_walking_distance": null,
+      "available_from": "09:00",
+      "available_until": "12:00",
+      "preferred_time": null
+    },
+    {
+      "id": "R013",
+      "name": "Nirmala",
+      "wheelchair": false,
+      "max_walking_distance": 25,
+      "available_from": "09:00",
+      "available_until": "10:00",
+      "preferred_time": "09:20"
+    },
+    {
+      "id": "R014",
+      "name": "Ashok",
+      "wheelchair": false,
+      "max_walking_distance": null,
+      "available_from": "09:40",
+      "available_until": "11:00",
+      "preferred_time": "10:20"
+    },
+    {
+      "id": "R015",
+      "name": "Lata",
+      "wheelchair": false,
+      "max_walking_distance": null,
+      "available_from": "10:00",
+      "available_until": "12:00",
+      "preferred_time": "11:00"
+    },
+    {
+      "id": "R016",
+      "name": "Rajesh",
+      "wheelchair": true,
+      "max_walking_distance": 18,
+      "available_from": "09:00",
+      "available_until": "12:00",
+      "preferred_time": null
+    },
+    {
+      "id": "R017",
+      "name": "Shanti",
+      "wheelchair": false,
+      "max_walking_distance": null,
+      "available_from": "09:00",
+      "available_until": "10:00",
+      "preferred_time": "09:20"
+    },
+    {
+      "id": "R018",
+      "name": "Ravi",
+      "wheelchair": false,
+      "max_walking_distance": null,
+      "available_from": "09:40",
+      "available_until": "11:00",
+      "preferred_time": "10:20"
+    },
+    {
+      "id": "R019",
+      "name": "Geeta",
+      "wheelchair": false,
+      "max_walking_distance": 25,
+      "available_from": "10:00",
+      "available_until": "12:00",
+      "preferred_time": "11:00"
+    },
+    {
+      "id": "R020",
+      "name": "Deepak",
+      "wheelchair": false,
+      "max_walking_distance": null,
+      "available_from": "09:00",
+      "available_until": "12:00",
+      "preferred_time": null
+    },
+    {
+      "id": "R021",
+      "name": "Sudha",
+      "wheelchair": true,
+      "max_walking_distance": 18,
+      "available_from": "09:00",
+      "available_until": "10:00",
+      "preferred_time": "09:20"
+    },
+    {
+      "id": "R022",
+      "name": "Naresh",
+      "wheelchair": false,
+      "max_walking_distance": 25,
+      "available_from": "09:40",
+      "available_until": "11:00",
+      "preferred_time": "10:20"
+    },
+    {
+      "id": "R023",
+      "name": "Uma",
+      "wheelchair": false,
+      "max_walking_distance": null,
+      "available_from": "10:00",
+      "available_until": "12:00",
+      "preferred_time": "11:00"
+    },
+    {
+      "id": "R024",
+      "name": "Mahesh",
+      "wheelchair": false,
+      "max_walking_distance": null,
+      "available_from": "09:00",
+      "available_until": "12:00",
+      "preferred_time": null
+    }
+  ]
+}
