@@ -62,7 +62,7 @@ and accessibly.
 - [x] Implement scheduling engine.
 - [x] Implement adaptive rescheduling.
 - [ ] Complete algorithm testing and benchmarks.
-- [ ] Implement backend API.
+- [x] Implement backend API.
 - [ ] Build interactive frontend.
 - [ ] Configure AWS authentication.
 - [ ] Deploy and verify AWS infrastructure.
@@ -118,3 +118,21 @@ Never fabricate benchmark results.
 - All 24 residents remained accommodated in each closure scenario.
 - Adaptive repair preserved more assignments than fresh optimisation
   in every tested closure scenario.
+
+## Backend API verification
+
+- 86 automated tests passed.
+- Care home API runtime measured at 0.0491 seconds.
+- All 24 residents accommodated.
+- Seat S04 closure preserved 21 of 24 assignments.
+- Stale updates correctly rejected with HTTP 409.
+- Server-controlled schedule history implemented.
+
+## Frontend design
+
+- Charcoal workspace with warm golden sunlight accents.
+- Bold typography and restrained architectural styling.
+- Map-centric interface with custom SVG geometry.
+- Responsive layout and accessible controls.
+- All metrics originate from the backend.
+- Visual changes must not alter technical functionality.

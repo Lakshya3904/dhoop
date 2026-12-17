@@ -58,6 +58,15 @@ class Resident(Model):
 
     @model_validator(mode="after")
     def validate_availability(self):
+        values = [self.available_from, self.available_until]
+
+        if self.preferred_time is not None:
+            values.append(self.preferred_time)
+
+        for value in values:
+            if value.tzinfo is not None or value.second or value.microsecond:
+                raise ValueError("Use local times with minute precision")
+
         if self.available_from >= self.available_until:
             raise ValueError("Availability must have a positive duration")
 
