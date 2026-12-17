@@ -59,7 +59,7 @@ and accessibly.
 - [x] Define data models and demonstration datasets.
 - [x] Implement solar engine.
 - [x] Implement shadow geometry engine.
-- [ ] Implement scheduling engine.
+- [x] Implement scheduling engine.
 - [ ] Implement adaptive rescheduling.
 - [ ] Complete algorithm testing and benchmarks.
 - [ ] Implement backend API.
@@ -98,3 +98,14 @@ Never fabricate benchmark results.
 - Standard synthetic route distances corrected.
 - Original restricted layout retained as a stress scenario.
 - Git author identity configured.
+
+## Scheduling verification
+
+- 58 automated tests passed.
+- 40 generated scheduling problems verified against exhaustive search.
+- All four synthetic scenarios satisfy the scheduling constraints.
+- Care home allocation improved from 22/24 to 24/24 residents.
+- Large facility allocation improved from 77/100 to 91/100 residents.
+- Large facility wheelchair allocation improved from 15/20 to 20/20.
+- Large facility optimisation runtime measured at 0.1477 seconds.
+- Restricted scenario correctly rejects five unreachable wheelchair users.
