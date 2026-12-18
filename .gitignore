@@ -17,3 +17,8 @@ dist/
 .DS_Store
 playwright-report/
 test-results/
+
+.cloud-build/
+.cloud-deploy/
+samconfig.toml
+packaged.yaml

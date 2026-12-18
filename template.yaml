@@ -1,0 +1,108 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Description: Dhoop winter sunlight planning application
+
+Resources:
+  PlansTable:
+    Type: AWS::DynamoDB::Table
+    Properties:
+      BillingMode: PROVISIONED
+      ProvisionedThroughput:
+        ReadCapacityUnits: 5
+        WriteCapacityUnits: 25
+      AttributeDefinitions:
+        - AttributeName: plan_id
+          AttributeType: S
+      KeySchema:
+        - AttributeName: plan_id
+          KeyType: HASH
+      SSESpecification:
+        SSEEnabled: false
+      TimeToLiveSpecification:
+        AttributeName: expires_at
+        Enabled: true
+      Tags:
+        - Key: Project
+          Value: dhoop
+
+  DhoopLogs:
+    Type: AWS::Logs::LogGroup
+    Properties:
+      LogGroupName: !Sub '/aws/lambda/${AWS::StackName}-api'
+      RetentionInDays: 7
+
+  DhoopRole:
+    Type: AWS::IAM::Role
+    Properties:
+      AssumeRolePolicyDocument:
+        Version: '2012-10-17'
+        Statement:
+          - Effect: Allow
+            Principal:
+              Service: lambda.amazonaws.com
+            Action: sts:AssumeRole
+      Policies:
+        - PolicyName: DhoopRuntimeAccess
+          PolicyDocument:
+            Version: '2012-10-17'
+            Statement:
+              - Effect: Allow
+                Action:
+                  - dynamodb:GetItem
+                  - dynamodb:PutItem
+                Resource: !GetAtt PlansTable.Arn
+              - Effect: Allow
+                Action:
+                  - logs:CreateLogStream
+                  - logs:PutLogEvents
+                Resource: !GetAtt DhoopLogs.Arn
+
+  DhoopApi:
+    Type: AWS::Serverless::HttpApi
+    Properties:
+      StageName: '$default'
+      Auth:
+        EnableIamAuthorizer: true
+        DefaultAuthorizer: AWS_IAM
+      DefaultRouteSettings:
+        ThrottlingBurstLimit: 5
+        ThrottlingRateLimit: 2
+
+  DhoopFunction:
+    Type: AWS::Serverless::Function
+    DependsOn: DhoopLogs
+    Properties:
+      FunctionName: !Sub '${AWS::StackName}-api'
+      CodeUri: .cloud-build/
+      Handler: lambda_handler.handler
+      Runtime: python3.12
+      Architectures:
+        - x86_64
+      MemorySize: 512
+      Timeout: 15
+      Role: !GetAtt DhoopRole.Arn
+      Environment:
+        Variables:
+          PLAN_TABLE: !Ref PlansTable
+      Tags:
+        Project: dhoop
+      Events:
+        Api:
+          Type: HttpApi
+          Properties:
+            ApiId: !Ref DhoopApi
+            Path: /api/{proxy+}
+            Method: ANY
+            Auth:
+              Authorizer: AWS_IAM
+
+Outputs:
+  ApiUrl:
+    Description: IAM authenticated Dhoop API
+    Value: !Sub 'https://${DhoopApi}.execute-api.${AWS::Region}.${AWS::URLSuffix}'
+
+  PlansTableName:
+    Value: !Ref PlansTable
+
+  FunctionName:
+    Value: !Ref DhoopFunction
