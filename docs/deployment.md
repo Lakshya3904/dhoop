@@ -118,3 +118,5 @@ demonstration depends on the existing resources.
 After the judging period, an authorised administrator should
 resolve the stack status and clean up unused application
 resources and deployment artifacts.
+
+Post-incident verification passed all live AWS checks.

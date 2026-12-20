@@ -198,4 +198,4 @@ Never fabricate benchmark results.
 - Lambda, DynamoDB, API Gateway and logs were confirmed present.
 - CloudFormation management status is DELETE_FAILED.
 - Do not retry deletion or deployment before the demonstration.
-- Post-incident application verification is required.
+- Post-incident live AWS application verification passed.
