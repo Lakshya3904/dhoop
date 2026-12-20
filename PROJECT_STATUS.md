@@ -39,7 +39,8 @@ and accessibly.
 - NetworkX for minimum-cost maximum-flow optimisation.
 - Pydantic for data validation.
 - React, TypeScript and SVG frontend.
-- AWS Lambda, API Gateway, DynamoDB and Amplify.
+- AWS Lambda, IAM-authenticated API Gateway and DynamoDB.
+- Local authenticated gateway serving the production React build.
 - AWS SAM for infrastructure deployment.
 - Fixed, non-overlapping scheduling sessions.
 - One session per resident in the initial implementation.
@@ -61,13 +62,13 @@ and accessibly.
 - [x] Implement shadow geometry engine.
 - [x] Implement scheduling engine.
 - [x] Implement adaptive rescheduling.
-- [ ] Complete algorithm testing and benchmarks.
+- [x] Complete algorithm testing and benchmarks.
 - [x] Implement backend API.
 - [x] Build interactive frontend.
-- [ ] Configure AWS authentication.
-- [ ] Deploy and verify AWS infrastructure.
-- [ ] Complete UI polish and end-to-end testing.
-- [ ] Prepare documentation and architecture diagram.
+- [x] Configure AWS authentication.
+- [x] Deploy and verify AWS infrastructure.
+- [x] Complete UI polish and end-to-end testing.
+- [x] Prepare documentation and architecture diagram.
 - [ ] Complete student verification.
 - [ ] Record three-minute demonstration.
 - [ ] Complete final requirements audit.
@@ -75,7 +76,8 @@ and accessibly.
 
 ## Known blockers
 
-AWS authentication is not configured.
+AWS authentication and cloud deployment are verified.
+Student verification and final submission remain pending.
 Exact submission deadline is not independently confirmed.
 
 ## Development rules
@@ -150,3 +152,50 @@ Never fabricate benchmark results.
 - Invalid input recovery verified.
 - Mobile viewport overflow resolved.
 - Final frontend visual direction approved for deployment.
+
+## AWS deployment verification
+
+- AWS region: ap-south-1 (Mumbai).
+- Temporary AWS CLI and SDK authentication verified.
+- CloudFormation deployment completed successfully.
+- API Gateway requires AWS IAM authentication.
+- Anonymous API access rejected with HTTP 403.
+- DynamoDB persistence and atomic version checks verified.
+- DynamoDB TTL enabled.
+- S3 public access blocked and encryption verified.
+- API throttling configured at two requests per second.
+- Lambda execution role restricted to required resources.
+- Production frontend connected through a loopback-only signed gateway.
+- AWS credentials are not embedded in the frontend.
+- All 106 Python tests passed.
+- All nine previously verified browser tests passed.
+- Frontend production build passed.
+- Live AWS schedule generation accommodated 24 of 24 residents.
+- All five wheelchair users accommodated.
+- Adaptive seat closure preserved 21 of 24 appointments.
+- Stale schedule revisions rejected with HTTP 409.
+- Cloud-connected UI demonstrated successfully.
+- Billing dashboard displayed $120 remaining credits and $0 reported usage.
+- Billing data may be delayed.
+- MFA deferred by account owner.
+- Public hosting has not been deployed.
+
+## Final benchmark verification
+
+- All four synthetic scenarios evaluated.
+- All five occupied-seat closure experiments evaluated.
+- Large facility allocation improved from 77 to 91 residents.
+- Large facility wheelchair allocation improved from 15/20 to 20/20.
+- Adaptive repair preserved 19.2 appointments on average,
+  compared with 3.8 for fresh optimisation.
+- Latest Python test run: 106 passed.
+- README and AWS deployment guide prepared.
+
+## Infrastructure management incident
+
+- An unintended CloudFormation deletion attempt failed.
+- All seven application resources remained registered.
+- Lambda, DynamoDB, API Gateway and logs were confirmed present.
+- CloudFormation management status is DELETE_FAILED.
+- Do not retry deletion or deployment before the demonstration.
+- Post-incident application verification is required.
